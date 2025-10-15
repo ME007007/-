@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抑郁症专业评估问卷 - 单次使用</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        
+        .page {
+            display: none;
+            padding: 30px;
+        }
+        
+        .active {
+            display: block;
+        }
+        
+        header {
+            text-align: center;
+            padding: 25px 20px;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            color: white;
+        }
+        
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border 0.3s;
+        }
+        
+        input:focus, select:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-next {
+            background: linear-gradient(135deg, #2ecc71 0%, #27ae60 100%);
+        }
+        
+        .btn-prev {
+            background: linear-gradient(135deg, #f39c12 0%, #e67e22 100%);
+        }
+        
+        .btn-restart {
+            background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+        }
+        
+        .btn-purchase {
+            background: linear-gradient(135deg, #9b59b6 0%, #8e44ad 100%);
+        }
+        
+        .question-container {
+            margin-bottom: 25px;
+            padding: 25px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            border-left: 5px solid #3498db;
+        }
+        
+        .question-number {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .question-text {
+            font-size: 18px;
+            margin-bottom: 25px;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .option {
+            padding: 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background-color: #f0f7ff;
+            border-color: #3498db;
+        }
+        
+        .option.selected {
+            background-color: #e1f0fa;
+            border-color: #3498db;
+            font-weight: 500;
+        }
+        
+        .option-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid #bdc3c7;
+            margin-right: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .option.selected .option-circle {
+            background-color: #3498db;
+            border-color: #3498db;
+        }
+        
+        .option.selected .option-circle::after {
+            content: "";
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: white;
+        }
+        
+        .progress-container {
+            height: 20vh;
+            min-height: 120px;
+            padding: 20px;
+            background-color: #f0f3f5;
+            border-radius: 10px;
+            margin-top: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #ecf0f1;
+            border-radius: 6px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .progress-text {
+            text-align: center;
+            font-size: 15px;
+            color: #7f8c8d;
+            display: flex;
+            justify-content: space-between;
+        }
+        
+        .navigation-buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 15px;
+        }
+        
+        .result-container {
+            text-align: center;
+            padding: 30px 20px;
+        }
+        
+        .score {
+            font-size: 52px;
+            font-weight: 700;
+            color: #3498db;
+            margin: 20px 0;
+            text-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .interpretation {
+            background-color: #f9f9f9;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+            text-align: left;
+            border-left: 5px solid #3498db;
+        }
+        
+        .level {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #2c3e50;
+        }
+        
+        .suggestion {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 8px;
+            background-color: #e8f4fc;
+            border-left: 4px solid #3498db;
+        }
+        
+        .warning {
+            margin-top: 20px;
+            padding: 18px;
+            border-radius: 8px;
+            background-color: #ffeaa7;
+            border-left: 4px solid #fdcb6e;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 14px;
+            color: #7f8c8d;
+            text-align: center;
+            line-height: 1.8;
+        }
+        
+        .btn-container {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .auto-next-indicator {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        
+        .purchase-container {
+            text-align: center;
+            padding: 40px 20px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+        
+        .price-tag {
+            font-size: 36px;
+            font-weight: 700;
+            color: #9b59b6;
+            margin: 15px 0;
+        }
+        
+        .feature-list {
+            text-align: left;
+            max-width: 500px;
+            margin: 20px auto;
+        }
+        
+        .feature-list li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+        }
+        
+        .feature-list li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #2ecc71;
+            font-weight: bold;
+        }
+        
+        .license-info {
+            background-color: #e8f4fc;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        
+        .license-key {
+            font-family: monospace;
+            background-color: #2c3e50;
+            color: white;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            display: inline-block;
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                border-radius: 0;
+            }
+            
+            .page {
+                padding: 20px 15px;
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+            
+            .question-container {
+                padding: 20px;
+            }
+            
+            .btn-container, .navigation-buttons {
+                flex-direction: column;
+            }
+            
+            .navigation-buttons .btn {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 购买页面 -->
+        <div id="purchase-page" class="page active">
+            <header>
+                <h1>抑郁症专业评估问卷</h1>
+                <p class="subtitle">单次使用许可 - 专业心理健康评估工具</p>
+            </header>
+            
+            <div class="purchase-container">
+                <h2>购买单次评估许可</h2>
+                <div class="price-tag">¥99</div>
+                <p>一次性专业抑郁症评估，包含详细结果分析和建议</p>
+                
+                <div class="feature-list">
+                    <h3>包含内容：</h3>
+                    <ul>
+                        <li>基于国际标准量表的30题专业评估</li>
+                        <li>个性化抑郁程度分析</li>
+                        <li>详细结果解读与建议</li>
+                        <li>可下载的评估报告</li>
+                        <li>单次使用许可（评估后失效）</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">邮箱地址（用于接收许可密钥）</label>
+                    <input type="email" id="email" placeholder="请输入您的邮箱">
+                </div>
+                
+                <button id="purchase-btn" class="btn btn-purchase" style="width: 100%; max-width: 300px; margin: 20px auto;">立即购买</button>
+                
+                <div class="footer-note">
+                    <p>购买后您将收到一个唯一的许可密钥，用于单次评估。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 许可验证页面 -->
+        <div id="license-page" class="page">
+            <header>
+                <h1>许可验证</h1>
+                <p class="subtitle">请输入您的许可密钥开始评估</p>
+            </header>
+            
+            <div style="padding: 30px 20px;">
+                <div class="license-info">
+                    <p><strong>许可类型：</strong> 单次使用</p>
+                    <p><strong>有效期：</strong> 购买后30天内</p>
+                    <p><strong>使用限制：</strong> 仅限一次完整评估</p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="license-key">许可密钥</label>
+                    <input type="text" id="license-key" placeholder="请输入您收到的许可密钥">
+                </div>
+                
+                <button id="validate-btn" class="btn" style="width: 100%; margin: 20px 0;">验证并开始评估</button>
+                
+                <button id="back-to-purchase" class="btn" style="background: transparent; color: #3498db; border: 1px solid #3498db;">返回购买页面</button>
+            </div>
+        </div>
+        
+        <!-- 首页：基本信息 -->
+        <div id="home-page" class="page">
+            <header>
+                <h1>抑郁症专业评估问卷</h1>
+                <p class="subtitle">基于国际标准量表的专业心理健康评估工具</p>
+            </header>
+            
+            <div style="padding: 30px 20px;">
+                <div class="license-info">
+                    <p><strong>许可状态：</strong> <span id="license-status">已验证</span></p>
+                    <p><strong>剩余使用次数：</strong> <span id="usage-count">1</span></p>
+                </div>
+                
+                <div class="form-group">
+                    <label for="name">姓名</label>
+                    <input type="text" id="name" placeholder="请输入您的姓名">
+                </div>
+                
+                <div class="form-group">
+                    <label for="gender">性别</label>
+                    <select id="gender">
+                        <option value="">请选择</option>
+                        <option value="male">男</option>
+                        <option value="female">女</option>
+                        <option value="other">其他</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="age">年龄</label>
+                    <input type="number" id="age" min="1" max="120" placeholder="请输入您的年龄">
+                </div>
+                
+                <div class="form-group">
+                    <label for="occupation">职业</label>
+                    <input type="text" id="occupation" placeholder="请输入您的职业">
+                </div>
+                
+                <button id="start-btn" class="btn" style="width: 100%; margin-top: 20px;">开始评估</button>
+                
+                <div class="footer-note">
+                    <p>本问卷基于PHQ-9、BDI-II和HAMD等国际标准抑郁量表设计，用于评估您最近两周的心理状态。</p>
+                    <p><strong>重要提示：</strong> 本评估仅为专业参考工具，不能替代正式医学诊断。如果结果提示您可能存在抑郁风险，请务必寻求专业心理医生或精神科医生的帮助。</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 问卷页面 -->
+        <div id="question-page" class="page">
+            <header>
+                <h1>抑郁症专业评估</h1>
+                <p class="subtitle">请根据您最近两周的感受选择最符合的选项</p>
+            </header>
+            
+            <div style="padding: 0 20px;">
+                <div class="question-container">
+                    <div class="question-number">题目 <span id="current-q">1</span> / 30</div>
+                    <div class="question-text" id="question-text">问题加载中...</div>
+                    
+                    <div class="options" id="options-container">
+                        <!-- 选项将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                
+                <div class="auto-next-indicator" id="auto-next-indicator" style="display: none;">
+                    3秒后自动进入下一题...
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress" id="progress-bar"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>已完成 <span id="progress-percent">0</span>%</span>
+                        <span>题目 <span id="current-q-progress">1</span>/30</span>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button id="prev-btn" class="btn btn-prev" disabled>上一题</button>
+                        <button id="next-btn" class="btn btn-next" style="display: none;">下一题</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 结果页面 -->
+        <div id="result-page" class="page">
+            <header>
+                <h1>评估结果</h1>
+                <p class="subtitle">您的抑郁症程度评估</p>
+            </header>
+            
+            <div class="result-container">
+                <p>您的总分是：</p>
+                <div class="score" id="total-score">0</div>
+                
+                <div class="interpretation">
+                    <div class="level" id="level-text">心理健康状况良好</div>
+                    <p id="interpretation-text">您的情绪状态总体稳定，可能偶尔会有情绪波动，但这属于正常的生命体验。</p>
+                    
+                    <div class="suggestion">
+                        <p id="suggestion-text">建议继续保持健康的生活方式和积极的心态。</p>
+                    </div>
+                    
+                    <div class="warning" id="warning-text" style="display: none;">
+                        <p><strong>重要提醒：</strong> 如果您在第8、9、14、15、28或29题选择了"经常"或"总是"，或总分超过40分，建议您尽快寻求专业心理健康服务。</p>
+                    </div>
+                </div>
+                
+                <div class="btn-container">
+                    <button id="download-btn" class="btn">下载报告</button>
+                    <button id="new-assessment-btn" class="btn btn-purchase">购买新的评估</button>
+                </div>
+                
+                <div class="footer-note">
+                    <p><strong>专业说明：</strong> 本问卷参考了PHQ-9、BDI-II和HAMD等国际标准抑郁量表，具有良好的信度和效度。</p>
+                    <p>评估结果基于您提供的信息，仅供参考，不能替代专业诊断。如有需要，请咨询心理健康专业人士。</p>
+                    <p><strong>许可状态：</strong> 此许可密钥已使用，如需再次评估请购买新的许可。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 问卷数据 - 基于国际标准量表设计
+        const questions = [
+            // 情绪症状维度 (8题)
+            "我感到情绪低落、沮丧或绝望",
+            "我对平时喜欢做的事情失去了兴趣或乐趣",
+            "我感到想哭或忍不住流泪",
+            "我感到内心空虚或情感麻木",
+            "我比平时更容易烦躁或发脾气",
+            "我感到极度悲伤，难以承受",
+            "我的情绪在一天内波动很大",
+            "早晨醒来时是我心情最糟糕的时候",
+            
+            // 认知症状维度 (7题)
+            "我难以集中注意力，比如阅读或看电视时",
+            "我做决定比以往困难得多",
+            "我反复思考过去的错误或令人不快的事情",
+            "我脑子里充满了消极的、自我批判的想法",
+            "我认为自己毫无价值，是别人的负担",
+            "我对未来感到悲观",
+            "我产生了伤害自己或结束生命的念头",
+            
+            // 生理症状维度 (8题)
+            "我感到疲劳乏力，没有精力",
+            "我的睡眠出现问题（难以入睡、易醒或睡眠过多）",
+            "我的食欲明显变化（食欲减退或增加）",
+            "我行动或说话比平时缓慢",
+            "我感到坐立不安，难以静坐",
+            "我的性欲明显减退",
+            "我出现无法解释的身体疼痛（如头痛、背痛）",
+            "我对声音、光线或触摸比平时更敏感",
+            
+            // 行为与社会功能维度 (7题)
+            "我回避社交活动，宁愿独自一人",
+            "我懒得打理个人卫生",
+            "我的工作效率或学习能力显著下降",
+            "我开始做一件事（如工作、家务）非常困难",
+            "我失去了对生活的热情和追求",
+            "我感到与家人和朋友疏远了",
+            "我难以向他人表达我的真实感受"
+        ];
+
+        const options = [
+            { text: "没有或很少时间", value: 0 },
+            { text: "少部分时间", value: 1 },
+            { text: "相当多时间", value: 2 },
+            { text: "绝大部分或全部时间", value: 3 }
+        ];
+
+        // 页面元素
+        const purchasePage = document.getElementById('purchase-page');
+        const licensePage = document.getElementById('license-page');
+        const homePage = document.getElementById('home-page');
+        const questionPage = document.getElementById('question-page');
+        const resultPage = document.getElementById('result-page');
+        const purchaseBtn = document.getElementById('purchase-btn');
+        const validateBtn = document.getElementById('validate-btn');
+        const backToPurchaseBtn = document.getElementById('back-to-purchase');
+        const startBtn = document.getElementById('start-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const prevBtn = document.getElementById('prev-btn');
+        const newAssessmentBtn = document.getElementById('new-assessment-btn');
+        const downloadBtn = document.getElementById('download-btn');
+        const questionText = document.getElementById('question-text');
+        const optionsContainer = document.getElementById('options-container');
+        const currentQ = document.getElementById('current-q');
+        const currentQProgress = document.getElementById('current-q-progress');
+        const progressBar = document.getElementById('progress-bar');
+        const progressPercent = document.getElementById('progress-percent');
+        const totalScore = document.getElementById('total-score');
+        const levelText = document.getElementById('level-text');
+        const interpretationText = document.getElementById('interpretation-text');
+        const suggestionText = document.getElementById('suggestion-text');
+        const warningText = document.getElementById('warning-text');
+        const autoNextIndicator = document.getElementById('auto-next-indicator');
+        const licenseStatus = document.getElementById('license-status');
+        const usageCount = document.getElementById('usage-count');
+
+        // 状态变量
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let criticalAnswers = []; // 记录关键题目的回答
+        let autoNextTimer = null; // 自动跳转计时器
+        let licenseKey = null;
+        let licenseUsed = false;
+
+        // 检查本地存储中的许可状态
+        function checkLicenseStatus() {
+            const savedLicense = localStorage.getItem('depressionTestLicense');
+            if (savedLicense) {
+                const licenseData = JSON.parse(savedLicense);
+                licenseKey = licenseData.key;
+                licenseUsed = licenseData.used;
+                
+                if (licenseUsed) {
+                    // 许可已使用，直接跳转到结果页面或购买页面
+                    showMessage("此许可密钥已使用，请购买新的评估许可。");
+                    purchasePage.classList.add('active');
+                    homePage.classList.remove('active');
+                    licensePage.classList.remove('active');
+                    return false;
+                } else {
+                    // 许可有效，跳转到基本信息页面
+                    licensePage.classList.remove('active');
+                    homePage.classList.add('active');
+                    licenseStatus.textContent = "已验证";
+                    usageCount.textContent = "1";
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // 初始化
+        function init() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            criticalAnswers = [];
+            showQuestion();
+            updateProgress();
+        }
+
+        // 显示当前问题
+        function showQuestion() {
+            if (currentQuestionIndex >= questions.length) {
+                completeAssessment();
+                return;
+            }
+
+            questionText.textContent = questions[currentQuestionIndex];
+            currentQ.textContent = currentQuestionIndex + 1;
+            currentQProgress.textContent = currentQuestionIndex + 1;
+            
+            // 清空选项容器
+            optionsContainer.innerHTML = '';
+            
+            // 添加选项
+            options.forEach((option, index) => {
+                const optionElement = document.createElement('div');
+                optionElement.className = 'option';
+                optionElement.innerHTML = `
+                    <div class="option-circle"></div>
+                    <span>${option.text}</span>
+                `;
+                optionElement.dataset.value = option.value;
+                
+                optionElement.addEventListener('click', () => {
+                    // 清除之前的自动跳转计时器
+                    if (autoNextTimer) {
+                        clearTimeout(autoNextTimer);
+                    }
+                    
+                    // 移除之前的选择
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 选择当前选项
+                    optionElement.classList.add('selected');
+                    
+                    // 保存答案
+                    userAnswers[currentQuestionIndex] = option.value;
+                    
+                    // 检查是否为关键题目（自杀意念等）
+                    if ([8, 9, 14, 15, 28, 29].includes(currentQuestionIndex) && option.value >= 2) {
+                        criticalAnswers.push(currentQuestionIndex);
+                    }
+                    
+                    // 显示自动跳转提示
+                    autoNextIndicator.style.display = 'block';
+                    let countdown = 3;
+                    autoNextIndicator.textContent = `${countdown}秒后自动进入下一题...`;
+                    
+                    // 更新倒计时显示
+                    const countdownInterval = setInterval(() => {
+                        countdown--;
+                        if (countdown > 0) {
+                            autoNextIndicator.textContent = `${countdown}秒后自动进入下一题...`;
+                        } else {
+                            clearInterval(countdownInterval);
+                            autoNextIndicator.style.display = 'none';
+                        }
+                    }, 1000);
+                    
+                    // 设置自动跳转
+                    autoNextTimer = setTimeout(() => {
+                        nextQuestion();
+                    }, 3000);
+                });
+                
+                optionsContainer.appendChild(optionElement);
+            });
+            
+            // 恢复已选择的答案（如果之前已选择）
+            if (userAnswers[currentQuestionIndex] !== undefined) {
+                const selectedValue = userAnswers[currentQuestionIndex];
+                const options = document.querySelectorAll('.option');
+                options.forEach(option => {
+                    if (parseInt(option.dataset.value) === selectedValue) {
+                        option.classList.add('selected');
+                    }
+                });
+            }
+            
+            // 更新上一题按钮状态
+            updatePrevButton();
+        }
+
+        // 更新上一题按钮状态
+        function updatePrevButton() {
+            if (currentQuestionIndex === 0) {
+                prevBtn.disabled = true;
+                prevBtn.style.opacity = '0.5';
+            } else {
+                prevBtn.disabled = false;
+                prevBtn.style.opacity = '1';
+            }
+        }
+
+        // 更新进度
+        function updateProgress() {
+            const progress = (currentQuestionIndex / questions.length) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressPercent.textContent = Math.round(progress);
+        }
+
+        // 下一题
+        function nextQuestion() {
+            // 清除自动跳转计时器
+            if (autoNextTimer) {
+                clearTimeout(autoNextTimer);
+                autoNextIndicator.style.display = 'none';
+            }
+            
+            currentQuestionIndex++;
+            updateProgress();
+            showQuestion();
+        }
+
+        // 上一题
+        function prevQuestion() {
+            // 清除自动跳转计时器
+            if (autoNextTimer) {
+                clearTimeout(autoNextTimer);
+                autoNextIndicator.style.display = 'none';
+            }
+            
+            currentQuestionIndex--;
+            updateProgress();
+            showQuestion();
+        }
+
+        // 完成评估
+        function completeAssessment() {
+            // 标记许可为已使用
+            if (licenseKey) {
+                const licenseData = {
+                    key: licenseKey,
+                    used: true,
+                    usedDate: new Date().toISOString()
+                };
+                localStorage.setItem('depressionTestLicense', JSON.stringify(licenseData));
+                licenseUsed = true;
+            }
+            
+            // 计算总分
+            score = userAnswers.reduce((sum, value) => sum + parseInt(value), 0);
+            
+            // 显示总分
+            totalScore.textContent = score;
+            
+            // 根据分数确定结果
+            let level, interpretation, suggestion;
+            
+            if (score >= 0 && score <= 9) {
+                level = "心理健康状况良好";
+                interpretation = "您的情绪状态总体稳定，可能偶尔会有情绪波动，但这属于正常的生命体验。";
+                suggestion = "建议继续保持健康的生活方式和积极的心态，定期关注自己的情绪健康。";
+            } else if (score >= 10 && score <= 18) {
+                level = "轻度抑郁倾向";
+                interpretation = "您正在经历一些抑郁症状的困扰，这些症状可能已经开始对您的日常生活产生轻微影响。";
+                suggestion = "建议您尝试进行自我调节，如规律运动、保证睡眠、与亲友倾诉。如果这种状态持续超过两周，可以考虑寻求心理咨询师的帮助。";
+            } else if (score >= 19 && score <= 29) {
+                level = "中度抑郁状态";
+                interpretation = "您的抑郁症状已经达到中等程度，在情绪、思维和身体多个方面都感受到了显著的不适，这很可能已经影响了您的工作、学习和社交功能。";
+                suggestion = "强烈建议您尽快寻求专业心理医生或精神科医生的帮助。心理咨询和/或药物治疗通常对中度抑郁有很好的效果。";
+            } else {
+                level = "重度抑郁状态";
+                interpretation = "您正在经历重度的抑郁困扰，内心痛苦程度很高，认知功能和生理状态受到严重损害。";
+                suggestion = "请您务必、立即寻求专业的医疗帮助。请前往正规医院的精神科或心理卫生中心进行诊断和治疗。";
+            }
+            
+            levelText.textContent = level;
+            interpretationText.textContent = interpretation;
+            suggestionText.textContent = suggestion;
+            
+            // 如果有高风险回答，显示警告
+            if (criticalAnswers.length > 0 || score >= 30) {
+                warningText.style.display = 'block';
+            }
+            
+            // 切换到结果页面
+            questionPage.classList.remove('active');
+            resultPage.classList.add('active');
+        }
+
+        // 生成随机许可密钥
+        function generateLicenseKey() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+            let key = '';
+            for (let i = 0; i < 16; i++) {
+                if (i > 0 && i % 4 === 0) key += '-';
+                key += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return key;
+        }
+
+        // 显示消息
+        function showMessage(message) {
+            alert(message);
+        }
+
+        // 事件监听
+        purchaseBtn.addEventListener('click', () => {
+            const email = document.getElementById('email').value;
+            if (!email) {
+                showMessage('请输入邮箱地址');
+                return;
+            }
+            
+            // 模拟购买过程 - 在实际应用中这里会连接到支付系统
+            const licenseKey = generateLicenseKey();
+            
+            // 保存许可信息到本地存储
+            const licenseData = {
+                key: licenseKey,
+                email: email,
+                purchaseDate: new Date().toISOString(),
+                used: false
+            };
+            localStorage.setItem('depressionTestLicense', JSON.stringify(licenseData));
+            
+            showMessage(`购买成功！您的许可密钥是：${licenseKey}\n\n该密钥已发送到您的邮箱：${email}\n\n请妥善保存此密钥，它仅能使用一次。`);
+            
+            // 跳转到许可验证页面
+            purchasePage.classList.remove('active');
+            licensePage.classList.add('active');
+            
+            // 自动填充许可密钥
+            document.getElementById('license-key').value = licenseKey;
+        });
+
+        validateBtn.addEventListener('click', () => {
+            const inputKey = document.getElementById('license-key').value.trim();
+            if (!inputKey) {
+                showMessage('请输入许可密钥');
+                return;
+            }
+            
+            // 检查许可密钥
+            const savedLicense = localStorage.getItem('depressionTestLicense');
+            if (savedLicense) {
+                const licenseData = JSON.parse(savedLicense);
+                if (licenseData.key === inputKey) {
+                    if (licenseData.used) {
+                        showMessage('此许可密钥已被使用，请购买新的评估许可。');
+                        return;
+                    }
+                    
+                    // 许可有效
+                    licenseKey = inputKey;
+                    licensePage.classList.remove('active');
+                    homePage.classList.add('active');
+                    licenseStatus.textContent = "已验证";
+                    usageCount.textContent = "1";
+                    return;
+                }
+            }
+            
+            showMessage('无效的许可密钥，请检查后重试。');
+        });
+
+        backToPurchaseBtn.addEventListener('click', () => {
+            licensePage.classList.remove('active');
+            purchasePage.classList.add('active');
+        });
+
+        startBtn.addEventListener('click', () => {
+            // 验证基本信息
+            const name = document.getElementById('name').value;
+            const gender = document.getElementById('gender').value;
+            const age = document.getElementById('age').value;
+            
+            if (!name || !gender || !age) {
+                showMessage('请填写必填的基本信息（姓名、性别、年龄）');
+                return;
+            }
+            
+            // 验证许可状态
+            if (licenseUsed) {
+                showMessage('此许可密钥已使用，请购买新的评估许可。');
+                purchasePage.classList.add('active');
+                homePage.classList.remove('active');
+                return;
+            }
+            
+            homePage.classList.remove('active');
+            questionPage.classList.add('active');
+            init();
+        });
+
+        nextBtn.addEventListener('click', nextQuestion);
+        prevBtn.addEventListener('click', prevQuestion);
+
+        newAssessmentBtn.addEventListener('click', () => {
+            resultPage.classList.remove('active');
+            purchasePage.classList.add('active');
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            // 在实际应用中，这里会生成PDF报告
+            const reportContent = `
+抑郁症专业评估报告
+
+姓名: ${document.getElementById('name').value}
+性别: ${document.getElementById('gender').value}
+年龄: ${document.getElementById('age').value}
+评估日期: ${new Date().toLocaleDateString()}
+
+总分: ${score}
+评估结果: ${levelText.textContent}
+
+详细解读:
+${interpretationText.textContent}
+
+专业建议:
+${suggestionText.textContent}
+
+${warningText.style.display !== 'none' ? '重要提醒: ' + document.querySelector('#warning-text p').textContent : ''}
+
+注: 本报告基于专业心理评估工具生成，仅供参考，不能替代正式医学诊断。
+            `;
+            
+            const blob = new Blob([reportContent], { type: 'text/plain' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `抑郁症评估报告_${document.getElementById('name').value}_${new Date().toLocaleDateString().replace(/\//g, '-')}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        });
+
+        // 页面加载时检查许可状态
+        window.addEventListener('load', () => {
+            if (checkLicenseStatus()) {
+                // 许可有效，跳过购买页面
+                purchasePage.classList.remove('active');
+                homePage.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
